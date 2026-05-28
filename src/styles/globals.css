@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen font-sans;
+    background-image: url('/lizard.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 245, 255, 0.12);
+    backdrop-filter: blur(0px);
+    z-index: 0;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-md p-6 border border-purple-100;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-3 px-6 rounded-xl
+           hover:from-purple-600 hover:to-pink-600 transition-all duration-200 shadow-md
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .subject-btn {
+    @apply flex flex-col items-center gap-1 px-4 py-3 rounded-xl border-2 font-medium
+           transition-all duration-200 cursor-pointer text-sm;
+  }
+
+  .subject-btn.active {
+    @apply scale-105 shadow-md;
+  }
+
+  .fill-blank-input {
+    @apply border-b-2 border-purple-300 bg-transparent text-center outline-none
+           focus:border-purple-500 w-24 transition-colors;
+  }
+
+  .correct {
+    @apply text-green-600 border-green-400;
+  }
+
+  .incorrect {
+    @apply text-red-500 border-red-400;
+  }
+}
